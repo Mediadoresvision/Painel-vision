@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision | Painel</title>
+    <style>
+        body { background-color: #121212; color: #fff; font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .card { background: #1e1e1e; width: 100%; max-width: 400px; padding: 20px; border-radius: 10px; text-align: center; border: 1px solid #333; }
+        h1 { color: #007bff; font-size: 1.2rem; }
+        .box { background: #252525; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        input { width: 90%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none; }
+        button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; }
+        .btn-add { background: #007bff; color: white; }
+        .btn-reset { background: #333; color: white; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Painel de Controle</h1>
+        <div class="box">Lucro Diário: <br><strong id="d">R$ 0,00</strong></div>
+        <div class="box">Lucro Semanal: <br><strong id="s">R$ 0,00</strong></div>
+        <input type="number" id="valor" placeholder="Valor do lucro">
+        <button class="btn-add" onclick="add()">+ Adicionar Lucro</button>
+        <button class="btn-reset" onclick="reset()">Zerar Semana</button>
+    </div>
+    <script>
+        let d = parseFloat(localStorage.getItem('d')) || 0;
+        let s = parseFloat(localStorage.getItem('s')) || 0;
+        function update() {
+            document.getElementById('d').innerText = 'R$ ' + d.toFixed(2);
+            document.getElementById('s').innerText = 'R$ ' + s.toFixed(2);
+            localStorage.setItem('d', d); localStorage.setItem('s', s);
+        }
+        function add() {
+            let v = parseFloat(document.getElementById('valor').value);
+            if(!isNaN(v)) { d += v; s += v; update(); document.getElementById('valor').value = ''; }
+        }
+        function reset() { if(confirm('Zerar?')) { d=0; s=0; update(); } }
+        update();
+    </script>
+</body>
+</html>
